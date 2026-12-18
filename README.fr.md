@@ -1,5 +1,7 @@
-<!-- phil-dev source-sha256=f78067e75ff6bcbb47b7df72441dd8ddac51c251701ee5fe072df5bb260dd739 -->
+<!-- phil-dev source-sha256=043fc1be7b0de37c7a0bdbebfd8cc28b9ce9c4f339ef9f555c44a2d05478fee0 -->
 # phil/enums-bundle
+
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/parler-haut-interagir-librement/enums-bundle/badge)](https://scorecard.dev/viewer/?uri=github.com/parler-haut-interagir-librement/enums-bundle)
 
 **Vos enums PHP dans les formulaires, les traductions, Twig, la validation, Doctrine et les contrats d'API de Symfony.**
 
@@ -36,7 +38,7 @@ d'expression, Symfony Workflow, API Platform, NelmioApiDoc et le maker.
 | Doctrine : types de colonne `EnumSet`, masque de bits ou JSON ; `phil:enums:check-sets` | Implémenté et testé |
 | Validation : `EnumSetOf` ; le sérialiseur relit les ensembles et les tables de correspondance | Implémenté et testé |
 | Validation : `Transition`, un changement d'état que l'enum déclare | Implémenté et testé |
-| Arguments de contrôleur `#[ParseEnum]`, fonctions d'expression, workflows tirés de `#[TransitionsTo]` | Implémenté et testé |
+| Arguments de contrôleur `#[ParseEnum]`, fonctions d'expression sur une liste de classes permises, workflows tirés de `#[TransitionsTo]` | Implémenté et testé |
 | Export TypeScript avec descriptions, groupes, valeur par défaut et `--check` ; `phil:enums:icu` | Implémenté et testé |
 | Schémas d'enum dans API Platform et NelmioApiDoc ; `make:enum` | Implémenté et testé |
 | Un test de noyau pour chaque intégration | Implémenté |
@@ -91,7 +93,7 @@ public ?OrderStatus $status = null;
 ## Prérequis
 
 PHP 8.5 ou plus récent avec `ext-mbstring` et `ext-tokenizer`, `phil/enums`, et les composants de formulaire et de
-validation ainsi que les contrats de traduction de Symfony 8.2 ; Twig 3.21 ou plus récent pour la partie Twig.
+validation ainsi que les contrats de traduction de Symfony 8.2.2 ; Twig 3.21 ou plus récent pour la partie Twig.
 Facultatifs : `symfony/translation`, `symfony/console`, `symfony/serializer`, `doctrine/dbal`, `doctrine/orm`,
 `symfony/http-kernel`, `symfony/expression-language` et `symfony/workflow`, API Platform, NelmioApiDoc et MakerBundle,
 pour les parties qui en ont besoin ; `ext-intl` pour les catalogues ICU des messages des contraintes.

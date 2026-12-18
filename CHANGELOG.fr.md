@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=e69e03fb09975246814c772229629a0ab828c1af371f75308db8a17f390da245 -->
+<!-- phil-dev source-sha256=194ad15b847ff12e03f84e2e7ad5e0273794ac474b7904cb7c029b58f2b83edc -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -6,6 +6,41 @@
 Tous les changements notables de `phil/enums-bundle` sont consignés dans ce fichier.
 
 Les mises à jour suivent les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
+
+## 0.2.0-alpha - 2026-12-18
+
+### Ajouté
+
+- Le réglage `expression_language.allowed_classes` : les enums et les méta-propriétés que `enum_from()` et `enum_meta()`
+  peuvent nommer, `App\Enum\*` par défaut, au format du `ConstantFunctionProvider` de Symfony.
+- La documentation des formulaires montre une fermeture `choice_label` dans les options de `#[FormField]`, que
+  Symfony 8.3 accepte.
+
+### Modifié
+
+- Accepte `phil/enums` 0.4, dont il n'emploie pas les changements de tri.
+- `EnumsExpressionProvider` prend la liste des classes permises, et ses `from()` et `meta()` statiques, qu'appellent les
+  expressions compilées, prennent l'expression de cette liste ; les deux sont internes. Une expression qui nommait une
+  enum hors d'`App\Enum` a besoin que sa classe soit ajoutée à la liste.
+- La documentation lit un cas par sa constante avec le `enum()` du `ConstantFunctionProvider` de Symfony, au lieu du
+  `enum()` natif du langage, déprécié depuis Symfony 8.2.
+
+### Sécurité
+
+- `enum_from()` et `enum_meta()` refusent une classe hors d'`expression_language.allowed_classes` par une
+  `RuntimeException`, avant que la classe soit chargée : la classe est une chaîne, qu'une expression peut lire dans une
+  requête, et `enum_from()` appelait `cases()` sur n'importe quelle classe nommée. Une classe de la liste doit être une
+  enum pour `enum_from()` et une méta-propriété pour `enum_meta()`.
+- Refuse `symfony/expression-language`, `symfony/http-foundation`, `symfony/http-kernel`, `symfony/serializer` et
+  `symfony/workflow` avant la 8.2.2 quand ils sont installés : le paquet s'en sert à l'exécution quand l'application les
+  a, et les versions de sécurité de Symfony du 2026-12-16 corrigent les avis sur les versions antérieures, qui ne sont
+  plus acceptées. Les avis corrigés : `symfony/expression-language` `CVE-2026-149633` (élevé) ;
+  `symfony/http-foundation` `CVE-2026-149603` (élevé), `CVE-2026-149628` (élevé), `CVE-2026-151726` (élevé),
+  `CVE-2026-149601`, `CVE-2026-149602`, `CVE-2026-149622`, `CVE-2026-151222` et `CVE-2026-150267` ;
+  `symfony/http-kernel` `CVE-2026-149617` (élevé), `CVE-2026-149618`, `CVE-2026-149623`, `CVE-2026-149630`,
+  `CVE-2026-149636`, `CVE-2026-149646`, `CVE-2026-150097` et `CVE-2026-151743` ; `symfony/serializer` `CVE-2026-149609`
+  (élevé), `CVE-2026-149611` (élevé), `CVE-2026-149613` (élevé), `CVE-2026-149614` (élevé), `CVE-2026-151725` (élevé),
+  `CVE-2026-149615` et `CVE-2026-149636` ; `symfony/workflow` `CVE-2026-151742`.
 
 ## 0.1.4-alpha - 2026-12-16
 

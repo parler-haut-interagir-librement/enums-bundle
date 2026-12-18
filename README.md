@@ -1,5 +1,7 @@
 # phil/enums-bundle
 
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/parler-haut-interagir-librement/enums-bundle/badge)](https://scorecard.dev/viewer/?uri=github.com/parler-haut-interagir-librement/enums-bundle)
+
 **Your PHP enums in Symfony forms, translations, Twig, validation, Doctrine and API contracts.**
 
 phil/enums-bundle is the Symfony integration of `phil/enums`. It translates enum cases by their `Label` and
@@ -34,7 +36,7 @@ Platform, NelmioApiDoc and the maker.
 | Doctrine: `EnumSet` column types, bitmask or JSON; `phil:enums:check-sets` | Implemented and tested |
 | Validation: `EnumSetOf`; serializer reads sets and maps back | Implemented and tested |
 | Validation: `Transition`, a change of state the enum declares | Implemented and tested |
-| `#[ParseEnum]` controller arguments, expression functions, workflows from `#[TransitionsTo]` | Implemented and tested |
+| `#[ParseEnum]` controller arguments, expression functions on a list of allowed classes, workflows from `#[TransitionsTo]` | Implemented and tested |
 | TypeScript export with descriptions, groups, default and `--check`; `phil:enums:icu` | Implemented and tested |
 | Enum schemas in API Platform and NelmioApiDoc; `make:enum` | Implemented and tested |
 | A kernel test of every integration | Implemented |
@@ -88,7 +90,7 @@ public ?OrderStatus $status = null;
 
 ## Requirements
 
-PHP 8.5 or later with `ext-mbstring` and `ext-tokenizer`, `phil/enums`, and Symfony 8.2's form, validator and
+PHP 8.5 or later with `ext-mbstring` and `ext-tokenizer`, `phil/enums`, and Symfony 8.2.2's form, validator and
 translation contracts; Twig 3.21 or later for the Twig part. Optional: `symfony/translation`, `symfony/console`,
 `symfony/serializer`, `doctrine/dbal`, `doctrine/orm`, `symfony/http-kernel`, `symfony/expression-language` and
 `symfony/workflow`, API Platform, NelmioApiDoc and MakerBundle, for the parts that need them; `ext-intl` for the

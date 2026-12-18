@@ -6,6 +6,39 @@ All notable changes to `phil/enums-bundle` will be documented in this file.
 
 Updates should follow the [Keep a CHANGELOG](https://keepachangelog.com/) principles.
 
+## 0.2.0-alpha - 2026-12-18
+
+### Added
+
+- The `expression_language.allowed_classes` setting: the enums and meta properties `enum_from()` and `enum_meta()` may
+  name, `App\Enum\*` by default, in the format of Symfony's `ConstantFunctionProvider`.
+- The forms documentation shows a `choice_label` closure in the options of `#[FormField]`, which Symfony 8.3 accepts.
+
+### Changed
+
+- Accepts `phil/enums` 0.4, whose changes to the sorts it does not use.
+- `EnumsExpressionProvider` takes the list of allowed classes, and its static `from()` and `meta()`, which compiled
+  expressions call, take the expression of that list; both are internal. An expression that named an enum outside
+  `App\Enum` needs its class added to the list.
+- The documentation reads a case by its constant with the `enum()` of Symfony's `ConstantFunctionProvider`, instead of
+  the language's own `enum()`, deprecated since Symfony 8.2.
+
+### Security
+
+- `enum_from()` and `enum_meta()` refuse a class outside `expression_language.allowed_classes` with a
+  `RuntimeException`, before the class is loaded: the class is a string, which an expression may read from a request,
+  and `enum_from()` called `cases()` on whatever class it named. A class of the list must be an enum for `enum_from()`
+  and a meta property for `enum_meta()`.
+- Refuses `symfony/expression-language`, `symfony/http-foundation`, `symfony/http-kernel`, `symfony/serializer` and
+  `symfony/workflow` before 8.2.2 when installed: the package runs them when the application has them, and the security
+  releases of Symfony of 2026-12-16 fix the advisories on the earlier versions, which are no longer accepted. The
+  advisories fixed: `symfony/expression-language` `CVE-2026-149633` (high); `symfony/http-foundation` `CVE-2026-149603`
+  (high), `CVE-2026-149628` (high), `CVE-2026-151726` (high), `CVE-2026-149601`, `CVE-2026-149602`, `CVE-2026-149622`,
+  `CVE-2026-151222` and `CVE-2026-150267`; `symfony/http-kernel` `CVE-2026-149617` (high), `CVE-2026-149618`,
+  `CVE-2026-149623`, `CVE-2026-149630`, `CVE-2026-149636`, `CVE-2026-149646`, `CVE-2026-150097` and `CVE-2026-151743`;
+  `symfony/serializer` `CVE-2026-149609` (high), `CVE-2026-149611` (high), `CVE-2026-149613` (high), `CVE-2026-149614`
+  (high), `CVE-2026-151725` (high), `CVE-2026-149615` and `CVE-2026-149636`; `symfony/workflow` `CVE-2026-151742`.
+
 ## 0.1.4-alpha - 2026-12-16
 
 ### Security

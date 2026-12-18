@@ -27,7 +27,7 @@
         "php": ">=8.5",
         "ext-mbstring": "*",
         "ext-tokenizer": "*",
-        "phil/enums": "^0.3@dev",
+        "phil/enums": "^0.3@dev || ^0.4@dev",
         "symfony/config": "^8.2",
         "symfony/dependency-injection": "^8.2",
         "symfony/form": "^8.2.2",
@@ -65,6 +65,13 @@
         "symfony/workflow": "^8.2.2",
         "zircote/swagger-php": "^7.9"
     },
+    "conflict": {
+        "symfony/expression-language": "<8.2.2",
+        "symfony/http-foundation": "<8.2.2",
+        "symfony/http-kernel": "<8.2.2",
+        "symfony/serializer": "<8.2.2",
+        "symfony/workflow": "<8.2.2"
+    },
     "suggest": {
         "ext-intl": "For the ICU catalogues of the constraint messages",
         "api-platform/symfony": "To complete the JSON Schema of enum properties",
@@ -93,7 +100,7 @@
     },
     "extra": {
         "branch-alias": {
-            "dev-main": "0.1.x-dev"
+            "dev-main": "0.2.x-dev"
         }
     }
 }
