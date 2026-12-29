@@ -6,6 +6,17 @@ All notable changes to `phil/enums-bundle` will be documented in this file.
 
 Updates should follow the [Keep a CHANGELOG](https://keepachangelog.com/) principles.
 
+## 0.2.2-alpha - 2026-12-29
+
+### Changed
+
+- The development requirements name `phil/bench`, which runs the benchmarks.
+
+### Security
+
+- Refuses `api-platform/serializer` before 5.0.16, and 5.1 before 5.1.1: two advisories of 2026-12-28 are fixed there,
+  `GHSA-f4fw-x2vr-6r6w` (high) and `GHSA-gmjj-x67f-pwrf` (medium). API Platform stays optional.
+
 ## 0.2.1-alpha - 2026-12-22
 
 ### Security
